@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${category.id} == null ? 'Новая категория' : 'Редактирование категории'"></title>
+</head>
+<body>
+<h1 th:text="${category.id} == null ? 'Новая категория' : 'Редактирование категории'"></h1>
+<form th:action="@{/categories/save}" th:object="${category}" method="post">
+    <input type="hidden" th:field="*{id}"/>
+    <p><label>Название: <input type="text" th:field="*{name}" required/></label></p>
+    <p><label>Описание: <input type="text" th:field="*{description}"/></label></p>
+    <button type="submit">Сохранить</button>
+    <a th:href="@{/categories}">Отмена</a>
+</form>
+</body>
+</html>

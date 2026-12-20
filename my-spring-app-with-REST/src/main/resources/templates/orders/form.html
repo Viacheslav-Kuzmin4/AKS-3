@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${order.id} == null ? 'Новый заказ' : 'Редактирование заказа'"></title>
+</head>
+<body>
+<h1 th:text="${order.id} == null ? 'Новый заказ' : 'Редактирование заказа'"></h1>
+<form th:action="@{/orders/save}" th:object="${order}" method="post">
+    <input type="hidden" th:field="*{id}"/>
+    <p><label>Покупатель: <input type="text" th:field="*{customerName}" required/></label></p>
+    <p>
+        <label>Товар:
+            <select name="productId" required>
+                <option th:each="p : ${products}"
+                        th:value="${p.id}"
+                        th:selected="${order.product != null and order.product.id == p.id}"
+                        th:text="${p.name + ' — ' + p.price + ' ₽'}"></option>
+            </select>
+        </label>
+    </p>
+    <p><label>Количество: <input type="number" min="1" th:field="*{quantity}" required/></label></p>
+    <p>
+        <label>Статус:
+            <select th:field="*{status}">
+                <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"></option>
+            </select>
+        </label>
+    </p>
+    <button type="submit">Сохранить</button>
+    <a th:href="@{/orders}">Отмена</a>
+</form>
+</body>
+</html>
