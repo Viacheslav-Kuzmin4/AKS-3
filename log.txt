@@ -1,0 +1,51 @@
+mvn clean compile -U
+mvn clean package
+mvn spring-boot:run
+
+curl.exe -s -H "Accept: application/xml"  http://localhost:8080/api/products/1
+curl.exe -s -H "Accept: application/json" http://localhost:8080/api/products/1
+curl.exe -s -H "Accept: application/json" http://localhost:8080/api/orders/1
+curl.exe -s -H "Accept: application/xml"  http://localhost:8080/api/orders/1
+curl.exe -s -H "Accept: application/xml"  http://localhost:8080/api/categories/1
+curl.exe -s -H "Accept: application/json" http://localhost:8080/api/categories/1
+
+curl.exe -X POST -H "Content-Type: application/xml" -d "<product><name>Тестовый хлеб</name><description>Описание</description><price>50.00</price><weightGrams>300</weightGrams><category><id>1</id></category></product>" http://localhost:8080/api/products
+
+curl.exe -X DELETE http://localhost:8080/api/products/10
+C:\Users\95384\Desktop\АКС\3а\my-spring-app-with-REST>curl.exe -s -H "Accept: application/xml"  http://localhost:8080/api/products/1
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="/xsl/products.xsl"?>
+<product><id>1</id><name>Хлеб «Бородинский»</name><description>Тёмный заварной хлеб с кориандром</description><price>45.00</price><weightGrams>500</weightGrams><category><id>1</id><name>Хлеб</name><description>Хлебобулочные изделия из разных видов муки</description><products><product>1</product><product><id>2</id><name>Хлеб «Белый»</name><description>Классический пшеничный хлеб</description><price>40.00</price><weightGrams>600</weightGrams><category>1</category></product></products></category></product>
+C:\Users\95384\Desktop\АКС\3а\my-spring-app-with-REST>curl.exe -s -H "Accept: application/json" http://localhost:8080/api/products/1
+{"id":1,"name":"Хлеб «Бородинский»","description":"Тёмный заварной хлеб с кориандром","price":45.00,"weightGrams":500,"category":{"id":1,"name":"Хлеб","description":"Хлебобулочные изделия из разных видов муки"}}
+C:\Users\95384\Desktop\АКС\3а\my-spring-app-with-REST>curl.exe -s -H "Accept: application/json" http://localhost:8080/api/orders/1
+{"id":1,"customerName":"Иванов И.И.","orderDate":"2026-12-10T09:15:00","status":"DELIVERED","quantity":2,"totalPrice":90.00,"product":{"id":1,"name":"Хлеб «Бородинский»","description":"Тёмный заварной хлеб с кориандром","price":45.00,"weightGrams":500,"category":{"id":1,"name":"Хлеб","description":"Хлебобулочные изделия из разных видов муки"}}}
+C:\Users\95384\Desktop\АКС\3а\my-spring-app-with-REST>curl.exe -s -H "Accept: application/xml"  http://localhost:8080/api/orders/1
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="/xsl/orders.xsl"?>
+<order><id>1</id><customerName>Иванов И.И.</customerName><orderDate>2026-12-10T09:15:00</orderDate><status>DELIVERED</status><quantity>2</quantity><totalPrice>90.00</totalPrice><product><id>1</id><name>Хлеб «Бородинский»</name><description>Тёмный заварной хлеб с кориандром</description><price>45.00</price><weightGrams>500</weightGrams><category><id>1</id><name>Хлеб</name><description>Хлебобулочные изделия из разных видов муки</description><products><product>1</product><product><id>2</id><name>Хлеб «Белый»</name><description>Классический пшеничный хлеб</description><price>40.00</price><weightGrams>600</weightGrams><category>1</category></product></products></category></product></order>
+C:\Users\95384\Desktop\АКС\3а\my-spring-app-with-REST>curl.exe -s -H "Accept: application/xml"  http://localhost:8080/api/categories/1
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="/xsl/categories.xsl"?>
+<category><id>1</id><name>Хлеб</name><description>Хлебобулочные изделия из разных видов муки</description><products><product><id>1</id><name>Хлеб «Бородинский»</name><description>Тёмный заварной хлеб с кориандром</description><price>45.00</price><weightGrams>500</weightGrams><category>1</category></product><product><id>2</id><name>Хлеб «Белый»</name><description>Классический пшеничный хлеб</description><price>40.00</price><weightGrams>600</weightGrams><category>1</category></product></products></category>
+C:\Users\95384\Desktop\АКС\3а\my-spring-app-with-REST>curl.exe -s -H "Accept: application/json" http://localhost:8080/api/categories/1
+{"id":1,"name":"Хлеб","description":"Хлебобулочные изделия из разных видов муки","products":[{"id":1,"name":"Хлеб «Бородинский»","description":"Тёмный заварной хлеб с кориандром","price":45.00,"weightGrams":500,"category":1},{"id":2,"name":"Хлеб «Белый»","description":"Классический пшеничный хлеб","price":40.00,"weightGrams":600,"category":1}]}
+C:\Users\95384\Desktop\АКС\3а\my-spring-app-with-REST>curl.exe -X POST -H "Content-Type: application/xml" -d "<product><name>Тестовый хлеб</name><description>Описание</description><price>50.00</price><weightGrams>300</weightGrams><category><id>1</id></category></product>" http://localhost:8080/api/products
+{"id":10,"name":"Тестовый хлеб","description":"Описание","price":50.00,"weightGrams":300,"category":{"id":1,"name":"Хлеб","description":"Хлебобулочные изделия из разных видов муки"}}
+C:\Users\95384\Desktop\АКС\3а\my-spring-app-with-REST>curl.exe -X DELETE http://localhost:8080/api/products/10
+
+C:\Users\95384\Desktop\АКС\3а\my-spring-app-with-REST>
+
+http://localhost:8080/view/products
+http://localhost:8080/view/products/1
+http://localhost:8080/view/categories
+http://localhost:8080/view/categories/1
+http://localhost:8080/view/orders
+http://localhost:8080/view/orders/1
+
+http://localhost:8080/api/products?format=json
+http://localhost:8080/api/products/1?format=json
+http://localhost:8080/api/categories?format=json
+http://localhost:8080/api/categories/1?format=json
+http://localhost:8080/api/orders?format=json
+http://localhost:8080/api/orders/1?format=json
